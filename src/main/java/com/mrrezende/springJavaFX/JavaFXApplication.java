@@ -39,4 +39,7 @@ public class JavaFXApplication extends Application {
         applicationContext.close();
         Platform.exit();
     }
+    public static void main(String[] args) {
+        Application.launch(JavaFXApplication.class, args);
+    }
 }
