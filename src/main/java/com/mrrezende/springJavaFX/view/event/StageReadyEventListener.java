@@ -2,12 +2,15 @@ package com.mrrezende.springJavaFX.view.event;
 
 import com.mrrezende.springJavaFX.view.controllers.MainWindowController;
 import com.mrrezende.springJavaFX.view.navigation.SceneNavigator;
+import javafx.scene.image.Image;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationListener;
 import org.springframework.core.env.Environment;
 import fr.brouillard.oss.cssfx.CSSFX;
 import org.springframework.stereotype.Component;
+
+import java.util.Objects;
 
 @Component
 public class StageReadyEventListener implements ApplicationListener<StageReadyEvent> {
@@ -37,7 +40,10 @@ public class StageReadyEventListener implements ApplicationListener<StageReadyEv
             if (environment.matchesProfiles("dev")) {
                 CSSFX.start();
             }
-
+            stage.getIcons().add(
+                    new Image(Objects.requireNonNull(
+                            getClass().getResourceAsStream("/images/app-icon.png")))
+            );
             stage.setTitle(applicationTitle);
             stage.centerOnScreen();
             stage.show();

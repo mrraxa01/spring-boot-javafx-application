@@ -47,18 +47,29 @@
 			<groupId>org.hibernate.orm</groupId>
 			<artifactId>hibernate-community-dialects</artifactId>
 		</dependency>
-		<!-- Source: https://mvnrepository.com/artifact/org.openjfx/javafx-graphics -->
 		<dependency>
 			<groupId>org.openjfx</groupId>
 			<artifactId>javafx-graphics</artifactId>
 			<version>26</version>
-			<scope>compile</scope>
+			<classifier>win</classifier>
 		</dependency>
-
 		<dependency>
 			<groupId>org.openjfx</groupId>
 			<artifactId>javafx-fxml</artifactId>
 			<version>26</version>
+			<classifier>win</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.openjfx</groupId>
+			<artifactId>javafx-controls</artifactId>
+			<version>26</version>
+			<classifier>win</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.openjfx</groupId>
+			<artifactId>javafx-base</artifactId>
+			<version>26</version>
+			<classifier>win</classifier>
 		</dependency>
 
 		<!-- Source: https://mvnrepository.com/artifact/net.rgielen/javafx-weaver-spring-boot-starter -->
@@ -68,6 +79,7 @@
 			<version>2.0.1</version>
 			<scope>compile</scope>
 		</dependency>
+
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
@@ -84,6 +96,7 @@
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -91,6 +104,72 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<mainClass>com.mrrezende.springJavaFX.Launcher</mainClass>
+					<classifier>spring-boot</classifier>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>copy-dependencies</id>
+						<phase>package</phase>
+						<goals>
+							<goal>copy-dependencies</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${project.build.directory}/dependency</outputDirectory>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>copy-app-jar</id>
+						<phase>package</phase>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${project.build.directory}/dependency</outputDirectory>
+							<resources>
+								<resource>
+									<directory>${project.build.directory}</directory>
+									<includes>
+										<include>springJavaFX-0.0.1-SNAPSHOT.jar</include>
+									</includes>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.panteleyev</groupId>
+				<artifactId>jpackage-maven-plugin</artifactId>
+				<version>1.6.5</version>
+				<configuration>
+					<name>SpringJavaFX</name>
+					<appVersion>0.0.1</appVersion>
+					<vendor>mrrezende</vendor>
+					<destination>target/installer-win</destination>
+					<input>target/dependency</input>
+					<mainJar>springJavaFX-0.0.1-SNAPSHOT.jar</mainJar>
+					<mainClass>com.mrrezende.springJavaFX.Launcher</mainClass>
+					<type>MSI</type>
+					<winDirChooser>true</winDirChooser>
+					<winMenu>true</winMenu>
+					<winShortcut>true</winShortcut>
+					<winUpgradeUuid>3e659172-596f-41c2-bc5b-95d922c8e2f1</winUpgradeUuid>
+					<icon>src/main/resources/icons/java.ico</icon>
+					<winConsole>true</winConsole>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
