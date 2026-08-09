@@ -1,4 +1,3 @@
-
 # springJavaFX
 
 Projeto base para aplicações desktop combinando **Spring Boot** + **JavaFX**, usando
@@ -9,6 +8,9 @@ O objetivo é servir como ponto de partida para novas aplicações desktop: já 
 persistência configurada (SQLite), navegação entre telas centralizada, empacotamento em
 instalador Windows (`.msi`) e um fluxo de exemplo demonstrando o padrão de
 Model / Repository / Service / Controller a ser seguido no restante do projeto.
+
+## Converter projeto spring boot já existente
+-> Instructions.md
 
 ## Stack e versões
 
